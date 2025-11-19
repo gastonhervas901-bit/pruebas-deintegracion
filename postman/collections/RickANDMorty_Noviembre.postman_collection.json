@@ -1,0 +1,169 @@
+{
+  "info": {
+    "_postman_id": "8f41f45a-4fed-4028-8e76-96f0faf6257f",
+    "name": "RickANDMorty_Noviembre",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49769399",
+    "_collection_link": "https://gastonhervas901-8347523.postman.co/workspace/b2df380a-850e-49fa-8992-fa53f0a22f08/collection/49769399-8f41f45a-4fed-4028-8e76-96f0faf6257f?action=share&source=collection_link&creator=49769399"
+  },
+  "item": [
+    {
+      "name": "Todos los personajes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "84e78ee9-f5ae-41bf-a6d2-1e1fbbc7a6a1",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "de2daad8-28f2-4046-b0ff-35ad5dc20a13",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://rickandmortyapi.com/api/character",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "api",
+            "character"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Un personaje",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "cf9dcce5-a8ae-4ed0-befb-eb1d02eb36ea",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "})\r",
+              ";pm.test(\"Validate character name\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.name).to.eql(\"Rick Sanchez\");\r",
+              "});\r",
+              "pm.test(\"Response time is less than 1000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "5f28457a-750e-480f-9f4c-cdb0ca50b02c",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://rickandmortyapi.com/api/character/1",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "api",
+            "character",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Multiples caracteres",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "5b9385e6-6411-4b21-b7ca-3f5c7f80174e",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "ebbbf961-8012-4a93-a5db-bb0950ae2884",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://rickandmortyapi.com/api/character/45",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "api",
+            "character",
+            "45"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "por filtro",
+      "id": "ab4b76e4-5a9e-4cb8-a260-53e89eafaf6f",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://rickandmortyapi.com/api/character/?species=human&status=alive",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "api",
+            "character",
+            ""
+          ],
+          "query": [
+            {
+              "key": "species",
+              "value": "human"
+            },
+            {
+              "key": "status",
+              "value": "alive"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

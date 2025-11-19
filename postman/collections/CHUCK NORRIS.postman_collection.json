@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "33b35c67-132e-4a18-87f0-d42ae56cee1c",
+    "name": "CHUCK NORRIS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49769399",
+    "_collection_link": "https://gastonhervas901-8347523.postman.co/workspace/b2df380a-850e-49fa-8992-fa53f0a22f08/collection/49769399-33b35c67-132e-4a18-87f0-d42ae56cee1c?action=share&source=collection_link&creator=49769399"
+  },
+  "item": [
+    {
+      "name": "Random Joke",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "34582dc7-c171-42e1-847a-885fc936558e",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "47f3d45a-a856-442d-b590-7c75bde90e54",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.chucknorris.io/jokes/random",
+          "protocol": "https",
+          "host": [
+            "api",
+            "chucknorris",
+            "io"
+          ],
+          "path": [
+            "jokes",
+            "random"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Random category",
+      "id": "de1a0edf-b51a-497b-aa9d-d4b446634027",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.chucknorris.io/jokes/random?category={category}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "chucknorris",
+            "io"
+          ],
+          "path": [
+            "jokes",
+            "random"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "{category}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Joke category",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "556d5b52-abac-4017-ab13-83e2a80b7ab8",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "})\r",
+              "pm.test(\"Body contiene 16 categorias\",() => {\r",
+              "  pm.expect(pm.response.text()).to.include(\"animal\",\"career\",\"celebrity\",\"dev\",\"explicit\",\"fashion\",\"food\",\"history\",\"money\", \"movie\",\"music\",\"political\",\"religion\",\"science\",\"sport\",\"travel\");\r",
+              "});\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "packages": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "id": "b1457030-c206-4431-a99d-c435f53aa246",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.chucknorris.io/jokes/categories",
+          "protocol": "https",
+          "host": [
+            "api",
+            "chucknorris",
+            "io"
+          ],
+          "path": [
+            "jokes",
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
